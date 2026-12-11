@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nyazura Surgery · Staff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>try{var t=localStorage.getItem("ns_theme");if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+  *{box-sizing:border-box}
+  :root{--surface:#F6F1E7;--band:#12352A;--ink:#1F2723;--ink-2:#3F4A44;--accent-ink:#0A6B45;--ink-rgb:31,39,35;--sh:70,52,24;--glass:#FBF8F2;--glass-strong:#12352A;--glass-edge:rgba(31,39,35,0.14);--glass-hi:rgba(255,255,255,0);--sheen:none;--sheen-dark:none;--glass-blur:none;color-scheme:light}
+  :root[data-theme="dark"]{--surface:#1A1C19;--band:#12352A;--ink:#F3EDE1;--ink-2:#D8D0C0;--accent-ink:#8FCBAA;--ink-rgb:243,237,225;--sh:0,0,0;--glass:#22251F;--glass-strong:#12352A;--glass-edge:rgba(243,237,225,0.14);--glass-hi:rgba(255,255,255,0);--sheen:none;color-scheme:dark}
+  :root[data-glass="lite"]{--glass-blur:none}
+  
+  body{margin:0;background:var(--surface);transition:background-color .4s ease;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink)}
+  a:hover{color:var(--ink)}
+  ::selection{background:#0A6B45;color:#FBF8F2}
+  input,select,textarea,button{font-family:Manrope,sans-serif}
+  input:focus,select:focus{outline:2px solid var(--accent-ink);outline-offset:1px}
+  ::placeholder{color:#C9BDA3}
+</style>
+</helmet>
+
+<div style="font-family:Manrope,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;">
+
+<!-- ░░ LOGIN ░░ -->
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,5vw,60px);background:var(--band);min-height:100vh;">
+    <div style="width:100%;max-width:420px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:38px;height:38px;flex:none;border-radius:50%;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:17px;">N</span>
+        <div>
+          <div style="font-family:'Instrument Serif',serif;font-size:21px;color:#FBF8F2;line-height:1;">Nyazura Surgery</div>
+          <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#C9BDA3;margin-top:4px;">Staff portal</div>
+        </div>
+      </div>
+      <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.1;color:#FBF8F2;margin:32px 0 0;">Sign in to view appointments</h1>
+      <p style="font-size:14px;line-height:1.7;color:#C9BDA3;margin:12px 0 0;">Staff accounts only. Patient information is confidential.</p>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:30px;">
+        <label style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#C9BDA3;">Email</span>
+          <input type="email" value="{{ loginEmail }}" onChange="{{ onLoginEmail }}" placeholder="reception@nyazurasurgery.co.zw" style="width:100%;background:rgba(251,248,242,0.06);border:1px solid rgba(251,248,242,0.26);color:#FBF8F2;font-size:16px;padding:16px;min-height:54px;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#C9BDA3;">Password</span>
+          <input type="password" value="{{ loginPass }}" onChange="{{ onLoginPass }}" onKeyDown="{{ onLoginKey }}" placeholder="••••••••" style="width:100%;background:rgba(251,248,242,0.06);border:1px solid rgba(251,248,242,0.26);color:#FBF8F2;font-size:16px;padding:16px;min-height:54px;" />
+        </label>
+        <sc-if value="{{ authError }}" hint-placeholder-val="{{ false }}">
+          <div style="border-left:2px solid #C9BDA3;padding:10px 0 10px 14px;font-size:13px;line-height:1.6;color:#FBF8F2;">{{ authError }}</div>
+        </sc-if>
+        <button type="button" onClick="{{ signIn }}" style="background:var(--surface);border:none;color:var(--ink);font-size:15px;font-weight:700;padding:19px;min-height:56px;cursor:pointer;" style-hover="background:#C9BDA3">{{ signInLabel }}</button>
+        <button type="button" onClick="{{ useDemo }}" style="background:none;border:1px solid rgba(251,248,242,0.34);color:#FBF8F2;font-size:13.5px;font-weight:600;padding:15px;min-height:48px;cursor:pointer;" style-hover="background:rgba(251,248,242,0.1)">Preview with sample data</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ░░ DASHBOARD ░░ -->
+<sc-if value="{{ showApp }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;">
+
+  <header style="position:sticky;top:0;z-index:40;background:var(--band);color:#FBF8F2;">
+    <div style="max-width:1500px;margin:0 auto;padding:16px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <span style="width:34px;height:34px;flex:none;border-radius:50%;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:16px;">N</span>
+        <div style="min-width:0;">
+          <div style="font-family:'Instrument Serif',serif;font-size:19px;line-height:1;white-space:nowrap;">Appointments</div>
+          <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#C9BDA3;margin-top:4px;white-space:nowrap;">{{ modeLabel }}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeAria }}" title="{{ themeAria }}" style="width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(251,248,242,0.34);background:rgba(251,248,242,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;" style-hover="background:rgba(251,248,242,0.18)"><span style="width:18px;height:18px;border-radius:50%;border:1.5px solid #FBF8F2;background:linear-gradient(90deg,#FBF8F2 50%,transparent 50%);transform:{{ themeTransform }};transition:transform .5s cubic-bezier(.16,1,.3,1);"></span></button>
+        <button type="button" onClick="{{ refresh }}" style="background:none;border:1px solid rgba(251,248,242,0.34);color:#FBF8F2;font-size:12.5px;font-weight:600;padding:12px 18px;min-height:44px;cursor:pointer;" style-hover="background:rgba(251,248,242,0.12)">{{ refreshLabel }}</button>
+        <button type="button" onClick="{{ exportCsv }}" style="background:none;border:1px solid rgba(251,248,242,0.34);color:#FBF8F2;font-size:12.5px;font-weight:600;padding:12px 18px;min-height:44px;cursor:pointer;" style-hover="background:rgba(251,248,242,0.12)">Export CSV</button>
+        <button type="button" onClick="{{ signOut }}" style="background:var(--surface);border:none;color:var(--ink);font-size:12.5px;font-weight:700;padding:12px 18px;min-height:44px;cursor:pointer;" style-hover="background:#C9BDA3">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:1500px;width:100%;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(16px,3vw,40px) 60px;">
+
+    <!-- STAT STRIP -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:rgba(var(--ink-rgb),0.18);border:1px solid rgba(var(--ink-rgb),0.18);">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="background:var(--surface);padding:clamp(16px,2.4vw,24px);">
+          <div style="font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,40px);line-height:1;">{{ s.n }}</div>
+          <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-ink);margin-top:8px;">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- CONTROLS -->
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:clamp(18px,2.6vw,28px);">
+      <input type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search name, phone or reference…" style="flex:1 1 260px;min-height:48px;background:var(--surface);border:1px solid rgba(var(--ink-rgb),0.28);color:var(--ink);font-size:15px;padding:13px 16px;" />
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <sc-for list="{{ filters }}" as="fl" hint-placeholder-count="5">
+          <button type="button" onClick="{{ fl.onPick }}" style="min-height:48px;padding:13px 18px;font-size:13px;font-weight:700;cursor:pointer;background:{{ fl.bg }};color:{{ fl.fg }};border:1px solid {{ fl.bc }};">{{ fl.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ notice }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:18px;border-left:3px solid var(--accent-ink);background:rgba(10,107,69,0.08);padding:14px 18px;font-size:13.5px;line-height:1.65;">{{ notice }}</div>
+    </sc-if>
+
+    <!-- TABLE (desktop) -->
+    <div style="display:{{ tableDisplay }};flex-direction:column;margin-top:clamp(16px,2.4vw,24px);border:1px solid rgba(var(--ink-rgb),0.18);">
+      <div style="display:grid;grid-template-columns:96px 1.4fr 1fr 1.5fr 1fr 150px;gap:14px;padding:14px 18px;background:var(--band);color:#C9BDA3;font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;">
+        <span>When</span><span>Patient</span><span>Contact</span><span>Service</span><span>Status</span><span>Action</span>
+      </div>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:96px 1.4fr 1fr 1.5fr 1fr 150px;gap:14px;padding:16px 18px;border-top:1px solid rgba(var(--ink-rgb),0.14);background:{{ r.rowBg }};align-items:center;">
+          <div>
+            <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:12px;font-weight:500;">{{ r.dayShort }}</div>
+            <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:11px;color:var(--accent-ink);margin-top:3px;">{{ r.time }}</div>
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:14.5px;font-weight:700;line-height:1.3;">{{ r.name }}</div>
+            <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:11px;color:var(--accent-ink);margin-top:4px;">{{ r.reference }} · {{ r.patientType }}</div>
+          </div>
+          <div style="min-width:0;font-size:13px;line-height:1.5;">
+            <a href="{{ r.tel }}" style="display:inline-block;padding:9px 0;margin:-9px 0;font-weight:600;">{{ r.phone }}</a>
+            <div style="font-size:11.5px;color:var(--ink-2);margin-top:3px;overflow-wrap:anywhere;">{{ r.aid }}</div>
+          </div>
+          <div style="min-width:0;font-size:13px;line-height:1.5;">
+            {{ r.service }}
+            <div style="font-size:11.5px;color:var(--ink-2);margin-top:3px;">{{ r.location }}</div>
+          </div>
+          <div>
+            <span style="display:inline-block;font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;padding:7px 12px;background:{{ r.badgeBg }};color:{{ r.badgeFg }};">{{ r.status }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ r.actions }}" as="a" hint-placeholder-count="2">
+              <button type="button" onClick="{{ a.onPick }}" style="min-height:38px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;background:{{ a.bg }};color:{{ a.fg }};border:1px solid {{ a.bc }};">{{ a.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- CARDS (mobile) -->
+    <div style="display:{{ cardsDisplay }};flex-direction:column;gap:12px;margin-top:clamp(16px,2.4vw,24px);">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+        <div style="border:1px solid rgba(var(--ink-rgb),0.2);background:{{ r.rowBg }};padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div style="min-width:0;">
+              <div style="font-size:16px;font-weight:700;line-height:1.25;">{{ r.name }}</div>
+              <div style="font-family:Manrope,sans-serif;font-weight:700;font-size:11px;color:var(--accent-ink);margin-top:5px;">{{ r.reference }} · {{ r.patientType }}</div>
+            </div>
+            <span style="flex:none;font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;padding:7px 11px;background:{{ r.badgeBg }};color:{{ r.badgeFg }};">{{ r.status }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin-top:16px;font-size:13.5px;line-height:1.5;">
+            <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-ink);padding-top:4px;">When</span><span>{{ r.dayLong }} · {{ r.time }}</span>
+            <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-ink);padding-top:4px;">Service</span><span>{{ r.service }}</span>
+            <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-ink);padding-top:4px;">Phone</span><span><a href="{{ r.tel }}" style="display:inline-block;padding:9px 0;margin:-9px 0;font-weight:600;">{{ r.phone }}</a></span>
+            <span style="font-family:Manrope,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-ink);padding-top:4px;">Aid</span><span>{{ r.aid }}</span>
+          </div>
+          <sc-if value="{{ r.notes }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:14px;padding:12px 14px;background:rgba(var(--ink-rgb),0.06);font-size:13px;line-height:1.6;">{{ r.notes }}</div>
+          </sc-if>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            <a href="{{ r.tel }}" style="flex:1 1 120px;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;background:#0A6B45;color:#FBF8F2;font-size:13px;font-weight:700;padding:13px;">Call patient</a>
+            <sc-for list="{{ r.actions }}" as="a" hint-placeholder-count="2">
+              <button type="button" onClick="{{ a.onPick }}" style="flex:1 1 120px;min-height:48px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;background:{{ a.bg }};color:{{ a.fg }};border:1px solid {{ a.bc }};">{{ a.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;border:1px dashed rgba(var(--ink-rgb),0.3);padding:clamp(36px,6vw,64px);text-align:center;">
+        <div style="font-family:'Instrument Serif',serif;font-size:clamp(22px,3.4vw,30px);line-height:1.2;">{{ emptyTitle }}</div>
+        <p style="font-size:14px;line-height:1.7;color:var(--ink-2);margin:12px auto 0;max-width:30em;">{{ emptyBody }}</p>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;supabaseUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://odfmqsyqlezcybfnvgmm.supabase.co&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Supabase&quot;},
+  &quot;supabaseAnonKey&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kZm1xc3lxbGV6Y3liZm52Z21tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMjE4ODQsImV4cCI6MjEwNTc5Nzg4NH0.basHzbhlmGXk6QxT3RLKqEuGN7DXTQtIu-y-fIy-cZc&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Supabase&quot;},
+  &quot;supabaseTable&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;appointments&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Supabase&quot;}
+}">
+const STATUSES = ["new", "confirmed", "completed", "cancelled"];
+
+const DEMO = [
+  { id: 1, reference: "NS-4821", full_name: "Tarisai Moyo", phone: "077 384 5999", email: "tmoyo@example.com", patient_type: "New patient", service: "Ultrasound scan", location: "Nyazura Surgery", preferred_date: null, preferred_time: "09:00", medical_aid: "CIMAS · 8842119", notes: "Six months pregnant, first scan with us.", status: "new", created_at: null, dayOffset: 0 },
+  { id: 2, reference: "NS-4820", full_name: "Rudo Chikafu", phone: "071 544 4805", email: "", patient_type: "Returning patient", service: "Chronic disease review (diabetes / hypertension)", location: "Nyazura Surgery", preferred_date: null, preferred_time: "12:00", medical_aid: "PSMAS · 33170", notes: "Needs repeat metformin script.", status: "new", created_at: null, dayOffset: 0 },
+  { id: 3, reference: "NS-4816", full_name: "Blessing Nyamande", phone: "078 221 0044", email: "bnyamande@example.com", patient_type: "New patient", service: "General consultation", location: "Nyazura Surgery", preferred_date: null, preferred_time: "14:00", medical_aid: "", notes: "", status: "confirmed", created_at: null, dayOffset: 1 },
+  { id: 4, reference: "NS-4812", full_name: "Farai Mutsvairo", phone: "071 909 5512", email: "", patient_type: "Returning patient", service: "Laboratory tests", location: "Nyazura Surgery", preferred_date: null, preferred_time: "08:00", medical_aid: "First Mutual · 22084", notes: "Fasting bloods — advise no breakfast.", status: "confirmed", created_at: null, dayOffset: 2 },
+  { id: 5, reference: "NS-4799", full_name: "Chipo Zvobgo", phone: "073 118 2290", email: "czvobgo@example.com", patient_type: "Returning patient", service: "Antenatal / reproductive health", location: "Nyazura Surgery", preferred_date: null, preferred_time: "11:00", medical_aid: "CIMAS · 7714205", notes: "", status: "completed", created_at: null, dayOffset: -2 },
+  { id: 6, reference: "NS-4790", full_name: "Tendai Gwaze", phone: "077 004 8123", email: "", patient_type: "New patient", service: "Minor procedure", location: "Nyazura Surgery", preferred_date: null, preferred_time: "15:00", medical_aid: "", notes: "Cancelled — travelling.", status: "cancelled", created_at: null, dayOffset: -4 },
+];
+
+function isoOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+class Component extends DCLogic {
+  state = {
+    w: typeof window !== "undefined" ? window.innerWidth : 1200,
+    session: null, demo: false,
+    loginEmail: "", loginPass: "", authError: "", signingIn: false,
+    rows: [], loading: false, notice: "",
+    filter: "Today", query: "", theme: "light",
+  };
+
+  componentDidMount() {
+    this.initTheme();
+    this._onResize = () => {
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      this.setState(s => (s.w === w ? null : { w }));
+    };
+    window.addEventListener("resize", this._onResize);
+    if (typeof ResizeObserver !== "undefined") {
+      this._ro = new ResizeObserver(this._onResize);
+      this._ro.observe(document.documentElement);
+    }
+    this._onResize();
+    try {
+      const t = localStorage.getItem("ns_staff_token");
+      if (t) { this.setState({ session: JSON.parse(t) }, () => this.load()); }
+    } catch (e) {}
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("resize", this._onResize);
+    if (this._ro) this._ro.disconnect();
+  }
+
+  initTheme() {
+    const root = document.documentElement;
+    let t = root.getAttribute("data-theme");
+    if (!t) { try { t = localStorage.getItem("ns_theme"); } catch (e) {} }
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    this.setState({ theme: t });
+    const n = navigator;
+    const canBlur = window.CSS && (CSS.supports("backdrop-filter", "blur(1px)") || CSS.supports("-webkit-backdrop-filter", "blur(1px)"));
+    const weak = !canBlur
+      || (n.deviceMemory && n.deviceMemory < 4)
+      || (n.hardwareConcurrency && n.hardwareConcurrency <= 2)
+      || (n.connection && n.connection.saveData)
+      || (window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches);
+    if (weak) root.setAttribute("data-glass", "lite");
+  }
+
+  toggleTheme = () => {
+    const t = this.state.theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("ns_theme", t); } catch (e) {}
+    this.setState({ theme: t });
+  };
+
+  cfg() {
+    return {
+      url: (this.props.supabaseUrl || "https://odfmqsyqlezcybfnvgmm.supabase.co").replace(/\/$/, ""),
+      key: this.props.supabaseAnonKey || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kZm1xc3lxbGV6Y3liZm52Z21tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyMjE4ODQsImV4cCI6MjEwNTc5Nzg4NH0.basHzbhlmGXk6QxT3RLKqEuGN7DXTQtIu-y-fIy-cZc",
+      table: this.props.supabaseTable || "appointments",
+    };
+  }
+
+  signIn = async () => {
+    const { url, key } = this.cfg();
+    const { loginEmail, loginPass } = this.state;
+    if (!loginEmail || !loginPass) return this.setState({ authError: "Enter your email and password." });
+    if (!url || !key) return this.setState({ authError: "Supabase is not configured yet. Use “Preview with sample data”, or add the project URL and key in Tweaks." });
+
+    this.setState({ signingIn: true, authError: "" });
+    try {
+      const res = await fetch(url + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: key },
+        body: JSON.stringify({ email: loginEmail, password: loginPass }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error_description || data.msg || "Sign-in failed");
+      const session = { token: data.access_token, email: loginEmail };
+      try { localStorage.setItem("ns_staff_token", JSON.stringify(session)); } catch (e) {}
+      this.setState({ session, signingIn: false, loginPass: "" }, () => this.load());
+    } catch (err) {
+      this.setState({ signingIn: false, authError: err.message });
+    }
+  };
+
+  useDemo = () => {
+    const rows = DEMO.map(r => ({ ...r, preferred_date: isoOffset(r.dayOffset) }));
+    this.setState({ demo: true, rows, notice: "Sample data — this is how the live list will look once Supabase is connected. Changes here are not saved." });
+  };
+
+  signOut = () => {
+    try { localStorage.removeItem("ns_staff_token"); } catch (e) {}
+    this.setState({ session: null, demo: false, rows: [], notice: "", query: "" });
+  };
+
+  load = async () => {
+    if (this.state.demo) return;
+    const { url, key, table } = this.cfg();
+    const s = this.state.session;
+    if (!url || !key || !s) return;
+    this.setState({ loading: true, notice: "" });
+    try {
+      const res = await fetch(url + "/rest/v1/" + table + "?select=*&order=preferred_date.asc,preferred_time.asc", {
+        headers: { apikey: key, Authorization: "Bearer " + s.token },
+      });
+      if (res.status === 401) { this.signOut(); return; }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      this.setState({ rows: await res.json(), loading: false });
+    } catch (err) {
+      this.setState({ loading: false, notice: "Could not load appointments: " + err.message });
+    }
+  };
+
+  setStatus = (row, status) => async () => {
+    this.setState(st => ({ rows: st.rows.map(r => (r.id === row.id ? { ...r, status } : r)) }));
+    if (this.state.demo) return;
+    const { url, key, table } = this.cfg();
+    const s = this.state.session;
+    try {
+      const res = await fetch(url + "/rest/v1/" + table + "?id=eq." + row.id, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + s.token, Prefer: "return=minimal" },
+        body: JSON.stringify({ status }),
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    } catch (err) {
+      this.setState({ notice: "Could not save that change — " + err.message + ". Refresh to re-check." });
+    }
+  };
+
+  exportCsv = () => {
+    const rows = this.visible();
+    const head = ["Reference", "Name", "Phone", "Email", "Type", "Service", "Location", "Date", "Time", "Medical aid", "Status", "Notes"];
+    const esc = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const csv = [head.map(esc).join(",")].concat(
+      rows.map(r => [r.reference, r.full_name, r.phone, r.email, r.patient_type, r.service, r.location, r.preferred_date, r.preferred_time, r.medical_aid, r.status, r.notes].map(esc).join(","))
+    ).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nyazura-appointments-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+  };
+
+  visible() {
+    const { rows, filter, query } = this.state;
+    const today = new Date().toISOString().slice(0, 10);
+    const q = query.trim().toLowerCase();
+    return rows.filter(r => {
+      if (filter === "Today" && r.preferred_date !== today) return false;
+      if (filter === "Upcoming" && !(r.preferred_date >= today)) return false;
+      if (filter === "New" && r.status !== "new") return false;
+      if (filter === "Confirmed" && r.status !== "confirmed") return false;
+      if (q) {
+        const hay = [r.full_name, r.phone, r.reference, r.service].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  fmt(d, long) {
+    if (!d) return "—";
+    const dt = new Date(d + "T00:00:00");
+    if (isNaN(dt)) return d;
+    return long
+      ? dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
+      : dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+  }
+
+  renderVals() {
+    const { w, session, demo, rows, filter, query, loading, notice } = this.state;
+    const signedIn = !!session || demo;
+    const mobile = w < 1000;
+    const today = new Date().toISOString().slice(0, 10);
+    const list = this.visible();
+
+    const BADGE = {
+      new:       { bg: "var(--band)", fg: "#FBF8F2" },
+      confirmed: { bg: "#C9BDA3", fg: "#12352A" },
+      completed: { bg: "rgba(var(--ink-rgb),0.12)", fg: "var(--ink-2)" },
+      cancelled: { bg: "transparent", fg: "var(--ink-2)" },
+    };
+
+    const actionsFor = (r) => {
+      const mk = (label, status, solid) => ({
+        label,
+        onPick: this.setStatus(r, status),
+        bg: solid ? "#0A6B45" : "transparent",
+        fg: solid ? "#FBF8F2" : "var(--ink)",
+        bc: solid ? "#0A6B45" : "rgba(var(--ink-rgb),0.34)",
+      });
+      if (r.status === "new") return [mk("Confirm", "confirmed", true), mk("Cancel", "cancelled", false)];
+      if (r.status === "confirmed") return [mk("Mark seen", "completed", true), mk("Cancel", "cancelled", false)];
+      return [mk("Reopen", "new", false)];
+    };
+
+    return {
+      showLogin: !signedIn,
+      toggleTheme: this.toggleTheme,
+      themeAria: this.state.theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+      themeTransform: this.state.theme === "dark" ? "rotate(180deg)" : "rotate(0deg)",
+      showApp: signedIn,
+      modeLabel: demo ? "Sample data — not live" : (session ? session.email : ""),
+
+      loginEmail: this.state.loginEmail,
+      loginPass: this.state.loginPass,
+      onLoginEmail: e => this.setState({ loginEmail: e.target.value, authError: "" }),
+      onLoginPass: e => this.setState({ loginPass: e.target.value, authError: "" }),
+      onLoginKey: e => { if (e.key === "Enter") this.signIn(); },
+      authError: this.state.authError,
+      signIn: this.signIn,
+      signInLabel: this.state.signingIn ? "Signing in…" : "Sign in",
+      useDemo: this.useDemo,
+      signOut: this.signOut,
+      refresh: this.load,
+      refreshLabel: loading ? "Loading…" : "Refresh",
+      exportCsv: this.exportCsv,
+      notice,
+
+      stats: [
+        { n: rows.filter(r => r.preferred_date === today && r.status !== "cancelled").length, label: "Today" },
+        { n: rows.filter(r => r.status === "new").length, label: "Awaiting call-back" },
+        { n: rows.filter(r => r.status === "confirmed" && r.preferred_date >= today).length, label: "Confirmed ahead" },
+        { n: rows.length, label: "Total on file" },
+      ],
+
+      filters: ["Today", "Upcoming", "New", "Confirmed", "All"].map(label => ({
+        label,
+        onPick: () => this.setState({ filter: label }),
+        bg: filter === label ? "var(--band)" : "transparent",
+        fg: filter === label ? "#FBF8F2" : "var(--ink)",
+        bc: filter === label ? "var(--band)" : "rgba(var(--ink-rgb),0.28)",
+      })),
+
+      query,
+      onQuery: e => this.setState({ query: e.target.value }),
+
+      tableDisplay: mobile ? "none" : "flex",
+      cardsDisplay: mobile ? "flex" : "none",
+
+      rows: list.map(r => ({
+        name: r.full_name,
+        reference: r.reference,
+        patientType: r.patient_type || "—",
+        phone: r.phone,
+        tel: "tel:" + String(r.phone || "").replace(/\s/g, ""),
+        aid: r.medical_aid || "No medical aid given",
+        service: r.service,
+        location: r.location,
+        notes: r.notes || "",
+        status: r.status || "new",
+        dayShort: this.fmt(r.preferred_date, false),
+        dayLong: this.fmt(r.preferred_date, true),
+        time: r.preferred_time || "—",
+        rowBg: r.status === "cancelled" ? "rgba(var(--ink-rgb),0.04)" : "var(--surface)",
+        badgeBg: (BADGE[r.status] || BADGE.new).bg,
+        badgeFg: (BADGE[r.status] || BADGE.new).fg,
+        actions: actionsFor(r),
+      })),
+
+      isEmpty: list.length === 0,
+      emptyTitle: query ? "No matches" : "Nothing here",
+      emptyBody: query
+        ? "No appointment matches that search. Try a phone number or reference."
+        : "No appointments under this filter. Try “Upcoming” or “All”, or press Refresh.",
+    };
+  }
+}
+</script>
+</body>
+</html>
